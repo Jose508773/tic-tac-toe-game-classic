@@ -1,0 +1,397 @@
+/* CSS Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    --secondary-gradient: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
+    --accent-gradient: linear-gradient(135deg, #1e1e1e 0%, #0f0f0f 100%);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-light: rgba(255, 255, 255, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.5);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --cell-bg: rgba(255, 255, 255, 0.1);
+    --cell-hover: rgba(255, 255, 255, 0.2);
+    --win-highlight: #ffffff;
+}
+
+html {
+    font-size: 16px; /* Base font size for rem calculations */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--primary-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 2vw, 2rem);
+    animation: backgroundShift 10s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundShift {
+    0% { background: var(--primary-gradient); }
+    50% { background: var(--secondary-gradient); }
+    100% { background: var(--accent-gradient); }
+}
+
+/* Container with glassmorphism effect */
+.container {
+    width: auto;
+    max-width: clamp(600px, calc(95vw), 1400px);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: clamp(1rem, calc(1rem + 1vw), 2rem);
+    padding: clamp(1.5rem, calc(1.5rem + 2vw), 3rem);
+    box-shadow: 
+        0 8px 32px var(--shadow-dark),
+        inset 0 1px 0 var(--shadow-light);
+    animation: containerFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes containerFloat {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-10px); }
+}
+
+/* Header Styles */
+.game-header {
+    text-align: center;
+    margin-bottom: clamp(1rem, calc(1rem + 1vw), 1.5rem);
+}
+
+.game-title {
+    font-size: clamp(1.75rem, calc(1.75rem + 2vw), 3rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow: 2px 2px 4px var(--shadow-dark);
+    margin-bottom: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+    background: linear-gradient(45deg, #ffffff, #e0e0e0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 2px 2px 4px var(--shadow-dark); }
+    100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+}
+
+.score-board {
+    display: none; /* Hide the score board in header - will be moved below board */
+}
+
+.score-item {
+    background: var(--cell-bg);
+    border-radius: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+    padding: clamp(0.75rem, calc(0.75rem + 1vw), 1.25rem);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    width: auto;
+    min-width: clamp(120px, calc(120px + 8vw), 200px);
+}
+
+.score-item:hover {
+    background: var(--cell-hover);
+    transform: translateY(-2px);
+}
+
+.player-label {
+    display: block;
+    font-size: clamp(0.875rem, calc(0.875rem + 0.5vw), 1.125rem);
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.score {
+    display: block;
+    font-size: clamp(1.5rem, calc(1.5rem + 1vw), 2.5rem);
+    color: var(--text-primary);
+    font-weight: 700;
+    text-shadow: 1px 1px 2px var(--shadow-dark);
+}
+
+/* Game Status */
+.game-status {
+    text-align: center;
+    margin-bottom: clamp(0.75rem, calc(0.75rem + 0.5vw), 1rem);
+}
+
+.status-text {
+    font-size: clamp(1.125rem, calc(1.125rem + 1vw), 1.75rem);
+    color: var(--text-primary);
+    font-weight: 600;
+    text-shadow: 1px 1px 2px var(--shadow-dark);
+    padding: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+    background: var(--glass-bg);
+    border-radius: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+/* Game Board */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, calc(0.75rem + 1.5vw), 1.5rem);
+    margin-bottom: clamp(1rem, calc(1rem + 0.5vw), 1.5rem);
+    width: auto;
+    max-width: clamp(400px, calc(400px + 30vw), 800px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: var(--cell-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2.5rem, calc(2.5rem + 4vw), 5rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    text-shadow: 2px 2px 4px var(--shadow-dark);
+}
+
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.cell:hover {
+    background: var(--cell-hover);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 10px 25px var(--shadow-dark),
+        inset 0 1px 0 var(--shadow-light);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.cell:hover::before {
+    left: 100%;
+}
+
+.cell:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.cell.winning {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    animation: winPulse 1s ease-in-out infinite alternate;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes winPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+.cell.x {
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(255, 107, 107, 0.3);
+}
+
+.cell.o {
+    color: #4ecdc4;
+    text-shadow: 2px 2px 4px rgba(78, 205, 196, 0.3);
+}
+
+/* Score Board - moved below game board */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    gap: clamp(1rem, calc(1rem + 2vw), 2rem);
+    flex-wrap: wrap;
+    margin-bottom: clamp(1rem, calc(1rem + 0.5vw), 1.5rem);
+}
+
+/* Game Controls */
+.game-controls {
+    display: flex;
+    gap: clamp(1rem, calc(1rem + 1vw), 1.5rem);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: clamp(0.75rem, calc(0.75rem + 0.5vw), 1rem);
+}
+
+.reset-btn,
+.clear-score-btn {
+    padding: clamp(0.75rem, calc(0.75rem + 1vw), 1.25rem) clamp(1.5rem, calc(1.5rem + 2vw), 2.5rem);
+    font-size: clamp(0.875rem, calc(0.875rem + 0.5vw), 1.125rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    text-shadow: 1px 1px 2px var(--shadow-dark);
+    position: relative;
+    overflow: hidden;
+    width: auto;
+    min-width: clamp(120px, calc(120px + 5vw), 160px);
+}
+
+.reset-btn::before,
+.clear-score-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.reset-btn:hover,
+.clear-score-btn:hover {
+    background: var(--cell-hover);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 20px var(--shadow-dark),
+        inset 0 1px 0 var(--shadow-light);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.reset-btn:hover::before,
+.clear-score-btn:hover::before {
+    left: 100%;
+}
+
+.reset-btn:active,
+.clear-score-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+.game-footer {
+    text-align: center;
+    margin-top: clamp(0.5rem, calc(0.5rem + 0.5vw), 1rem);
+}
+
+.instructions {
+    font-size: clamp(0.75rem, calc(0.75rem + 0.5vw), 0.875rem);
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .score-board {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .reset-btn,
+    .clear-score-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: clamp(2rem, calc(2rem + 2vw), 4rem);
+    }
+    
+    .score-board {
+        gap: clamp(2rem, calc(2rem + 3vw), 4rem);
+    }
+    
+    .game-board {
+        max-width: clamp(500px, calc(500px + 20vw), 700px);
+        gap: clamp(1rem, calc(1rem + 1.5vw), 1.5rem);
+    }
+    
+    .cell {
+        font-size: clamp(3rem, calc(3rem + 2vw), 5rem);
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px;
+        padding: 4rem;
+    }
+    
+    .game-board {
+        max-width: 800px;
+        gap: 1.5rem;
+    }
+    
+    .cell {
+        font-size: 5rem;
+    }
+    
+    .score-board {
+        gap: 5rem;
+    }
+}
+
+/* Animation for new game */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cell.new-move {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Winning line animation */
+@keyframes drawLine {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.winning-line {
+    position: absolute;
+    background: #ffffff;
+    height: 4px;
+    animation: drawLine 0.5s ease-out;
+    box-shadow: 0 0 10px #ffffff;
+}
+
